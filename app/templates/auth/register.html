@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Create account · DermaSense{% endblock %}
+{% block body %}
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="{{ url_for('main.index') }}"><span class="brand-mark">DS</span> DermaSense</a>
+    <nav><ul class="nav-links"><li><a href="{{ url_for('auth.login') }}">Sign in</a></li></ul></nav>
+  </div>
+</header>
+{% include "partials/flash.html" %}
+<div class="auth-layout">
+  <div class="card auth-card">
+    <h1>Create your workspace</h1>
+    <p class="sub">All fields are required. Password must be at least 8 characters.</p>
+    <form method="post">
+      <div class="form-group">
+        <label for="full_name">Full name</label>
+        <input id="full_name" name="full_name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" autocomplete="new-password" required minlength="8">
+        </div>
+        <div class="form-group">
+          <label for="confirm_password">Confirm password</label>
+          <input id="confirm_password" type="password" name="confirm_password" autocomplete="new-password" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem">Register</button>
+    </form>
+    <p style="margin-top:1.25rem;font-size:0.9rem;color:var(--muted)">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+  </div>
+</div>
+{% endblock %}

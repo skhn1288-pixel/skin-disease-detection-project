@@ -1,0 +1,36 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Users · Admin{% endblock %}
+{% block admin_main %}
+<div class="admin-top">
+  <div>
+    <h1>User directory</h1>
+    <div class="meta">Search by name, email, or username.</div>
+  </div>
+</div>
+<div class="admin-card">
+  <form method="get" class="grid-2" style="margin-bottom:1rem">
+    <div><label class="lbl">Name</label><input class="inp" name="name" value="{{ filters.get('name','') }}" placeholder="Contains…"></div>
+    <div><label class="lbl">Email</label><input class="inp" name="email" value="{{ filters.get('email','') }}"></div>
+    <div><label class="lbl">Username</label><input class="inp" name="username" value="{{ filters.get('username','') }}"></div>
+    <div style="align-self:end"><button type="submit" class="btn-adm btn-adm-primary">Search</button> <a href="{{ url_for('admin.users') }}" class="btn-adm">Clear</a></div>
+  </form>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead><tr><th>Name</th><th>Email</th><th>Username</th><th>Joined</th><th></th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ u.full_name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.username }}</td>
+          <td>{{ u.created_at.strftime('%Y-%m-%d') }}</td>
+          <td><a href="{{ url_for('admin.user_detail', user_id=u.id) }}" class="btn-adm btn-adm-primary" style="padding:0.25rem 0.6rem">View</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No users match.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

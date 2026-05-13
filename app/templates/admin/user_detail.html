@@ -1,0 +1,34 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}{{ user.username }} · Admin{% endblock %}
+{% block admin_main %}
+<div class="admin-top">
+  <div>
+    <h1>{{ user.full_name }}</h1>
+    <div class="meta">{{ user.email }} · @{{ user.username }}</div>
+  </div>
+  <a href="{{ url_for('admin.users') }}" class="btn-adm">Back</a>
+</div>
+<div class="admin-card">
+  <h2>Prediction history</h2>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead><tr><th>Image</th><th>Disease</th><th>Conf.</th><th>When</th></tr></thead>
+      <tbody>
+        {% for p in predictions %}
+        <tr>
+          <td><img src="{{ url_for('uploaded_media', rel=p.image_path) }}" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:6px"></td>
+          <td>{{ p.disease_name }}</td>
+          <td>{{ '%.1f'|format(p.confidence*100) }}%</td>
+          <td>{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">No predictions.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <form method="post" action="{{ url_for('admin.user_delete', user_id=user.id) }}" style="margin-top:1rem" onsubmit="return confirm('Delete this user and all predictions?');">
+    <button type="submit" class="btn-adm btn-adm-danger">Delete user account</button>
+  </form>
+</div>
+{% endblock %}

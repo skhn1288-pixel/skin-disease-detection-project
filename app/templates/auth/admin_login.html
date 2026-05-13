@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Administrator sign in{% endblock %}
+{% block body %}
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="{{ url_for('main.index') }}"><span class="brand-mark">DS</span> DermaSense</a>
+    <nav><ul class="nav-links"><li><a href="{{ url_for('auth.login') }}">User sign in</a></li></ul></nav>
+  </div>
+</header>
+{% include "partials/flash.html" %}
+<div class="auth-layout">
+  <div class="card auth-card">
+    <h1>Administrator console</h1>
+    <p class="sub">Restricted access. Sign in with elevated credentials.</p>
+    <form method="post">
+      <input type="hidden" name="next" value="{{ next or '' }}">
+      <div class="form-group">
+        <label for="identifier">Email or username</label>
+        <input id="identifier" name="identifier" autocomplete="username" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem">Enter console</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "user/base_app.html" %}
+{% block title %}Dashboard · DermaSense{% endblock %}
+{% block breadcrumbs %}
+<nav class="bread">
+  <a href="{{ url_for('user.dashboard') }}">Dashboard</a>
+</nav>
+{% endblock %}
+{% block app_main %}
+<div class="panel-hero">
+  <h1>Welcome back, {{ user.full_name.split()[0] if user.full_name else user.username }}</h1>
+  <p>Track every analysis, confidence trend, and follow-up notes from one clinical workspace. All data is scoped to your account.</p>
+</div>
+
+<div class="metric-row">
+  <div class="metric-tile">
+    <div class="mk">Total analyses</div>
+    <div class="mv">{{ total_predictions }}</div>
+    <div class="mh">Images scored by the model</div>
+  </div>
+  <div class="metric-tile">
+    <div class="mk">Distinct conditions</div>
+    <div class="mv">{{ unique_conditions }}</div>
+    <div class="mh">Unique predicted labels in your history</div>
+  </div>
+  <div class="metric-tile">
+    <div class="mk">Avg. confidence</div>
+    <div class="mv">{{ '%.1f'|format(avg_confidence_pct) }}%</div>
+    <div class="mh">Mean softmax score (informational)</div>
+  </div>
+  <div class="metric-tile">
+    <div class="mk">Account</div>
+    <div class="mv" style="font-size:1.1rem;line-height:1.3">{{ user.email[:18] }}{% if user.email|length > 18 %}…{% endif %}</div>
+    <div class="mh">Signed in as {{ user.username }}</div>
+  </div>
+</div>
+
+<div class="split-panels">
+  <div class="card" style="box-shadow:var(--shadow);margin:0">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem">
+      <h2 style="margin:0;font-size:1.1rem">Recent analyses</h2>
+      <a href="{{ url_for('user.history') }}" class="btn btn-ghost btn-sm">View all</a>
+    </div>
+    {% if recent %}
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr><th></th><th>Case / condition</th><th>Confidence</th><th>Recorded</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for p in recent %}
+          <tr>
+            <td><img class="thumb" src="{{ url_for('uploaded_media', rel=p.image_path) }}" alt=""></td>
+            <td>
+              {% if p.title %}<strong>{{ p.title }}</strong><br>{% endif %}
+              <span class="badge">{{ p.disease_name }}</span>
+            </td>
+            <td>{{ '%.2f'|format(p.confidence * 100) }}%</td>
+            <td>{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td><a href="{{ url_for('user.prediction_detail', prediction_id=p.id) }}">Details</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p style="color:var(--muted);margin:0">No analyses yet. Start with a <a href="{{ url_for('user.upload') }}">new image submission</a>.</p>
+    {% endif %}
+  </div>
+  <div>
+    <div class="side-card" style="margin-bottom:1rem">
+      <h3>Quick actions</h3>
+      <ul style="list-style:none;padding:0;margin:0">
+        <li style="margin-bottom:0.5rem"><a href="{{ url_for('user.upload') }}">→ Submit new image</a></li>
+        <li style="margin-bottom:0.5rem"><a href="{{ url_for('user.history') }}">→ Search analysis registry</a></li>
+        <li><a href="{{ url_for('user.profile') }}">→ Update profile &amp; password</a></li>
+      </ul>
+    </div>
+    <div class="side-card account-summary">
+      <h3>Latest record</h3>
+      {% if last_analysis %}
+      <p style="margin:0 0 0.5rem"><span class="badge">{{ last_analysis.disease_name }}</span></p>
+      <p style="margin:0;font-size:0.85rem;color:var(--muted)">{{ last_analysis.created_at.strftime('%Y-%m-%d %H:%M') }} · {{ '%.1f'|format(last_analysis.confidence * 100) }}% confidence</p>
+      <a href="{{ url_for('user.prediction_detail', prediction_id=last_analysis.id) }}" style="display:inline-block;margin-top:0.65rem;font-size:0.88rem">Open case →</a>
+      {% else %}
+      <p style="margin:0;color:var(--muted);font-size:0.88rem">Your most recent analysis will appear here.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

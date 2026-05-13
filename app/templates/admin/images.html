@@ -1,0 +1,35 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Images · Admin{% endblock %}
+{% block admin_main %}
+<div class="admin-top">
+  <div>
+    <h1>Uploaded imagery</h1>
+    <div class="meta">Review files referenced by predictions. Deleting removes DB rows using that path.</div>
+  </div>
+</div>
+<div class="admin-card">
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead><tr><th>Preview</th><th>User</th><th>Path</th><th>Disease</th><th>When</th><th></th></tr></thead>
+      <tbody>
+        {% for p in predictions %}
+        {% set u = users.get(p.user_id) %}
+        <tr>
+          <td><img src="{{ url_for('uploaded_media', rel=p.image_path) }}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:6px"></td>
+          <td>{{ u.username if u else p.user_id }}</td>
+          <td><code style="font-size:0.75rem">{{ p.image_path }}</code></td>
+          <td>{{ p.disease_name }}</td>
+          <td>{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td>
+            <form method="post" action="{{ url_for('admin.image_delete') }}" onsubmit="return confirm('Delete image file and related predictions?');">
+              <input type="hidden" name="image_path" value="{{ p.image_path }}">
+              <button type="submit" class="btn-adm btn-adm-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

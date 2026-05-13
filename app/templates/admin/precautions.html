@@ -1,0 +1,45 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Precautions · Admin{% endblock %}
+{% block admin_main %}
+<div class="admin-top"><div><h1>Precautions</h1><div class="meta">Education copy surfaced after prediction.</div></div></div>
+<div class="grid-2">
+  <div class="admin-card">
+    <h2>Add precaution</h2>
+    <form method="post">
+      <label class="lbl">Disease</label>
+      <select class="inp" name="disease_id" required>
+        {% for d in diseases %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}
+      </select>
+      <label class="lbl" style="margin-top:0.75rem">Text</label>
+      <textarea class="inp" name="content" required style="max-width:100%"></textarea>
+      <button type="submit" class="btn-adm btn-adm-primary" style="margin-top:0.75rem">Add</button>
+    </form>
+  </div>
+  <div class="admin-card">
+    <h2>All entries</h2>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Disease ID</th><th>Text</th><th></th></tr></thead>
+        <tbody>
+          {% for p in precautions %}
+          <tr>
+            <td>{{ p.disease_id }}</td>
+            <td>
+              <form method="post" action="{{ url_for('admin.precaution_edit', precaution_id=p.id) }}">
+                <textarea class="inp" name="content" style="min-height:60px">{{ p.content }}</textarea>
+                <button type="submit" class="btn-adm btn-adm-primary" style="margin-top:0.35rem">Update</button>
+              </form>
+            </td>
+            <td>
+              <form method="post" action="{{ url_for('admin.precaution_delete', precaution_id=p.id) }}" onsubmit="return confirm('Delete?');">
+                <button type="submit" class="btn-adm btn-adm-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

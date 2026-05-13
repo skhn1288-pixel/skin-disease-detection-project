@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Upload too large{% endblock %}
+{% block body %}
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="{{ url_for('main.index') }}"><span class="brand-mark">DS</span> DermaSense</a>
+  </div>
+</header>
+<div class="auth-layout">
+  <div class="card auth-card">
+    <h1>413 — Request too large</h1>
+    <p class="sub">
+      The file is larger than the server allows (current limit: about <strong>{{ max_upload_mb }} MB</strong> per request).
+      For model uploads, you can raise the limit by setting the environment variable
+      <code>MAX_UPLOAD_MB</code> (for example <code>1024</code> for 1 GB) and restarting the app.
+    </p>
+    <p class="sub" style="margin-top:1rem">
+      Skin image uploads for patients are still limited separately (default 8 MB via <code>MAX_IMAGE_UPLOAD_MB</code>).
+    </p>
+    <a class="btn btn-primary" href="javascript:history.back()">Go back</a>
+    <a class="btn btn-ghost" href="{{ url_for('main.index') }}" style="margin-left:0.5rem">Home</a>
+  </div>
+</div>
+{% endblock %}

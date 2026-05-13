@@ -1,0 +1,27 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Maintenance · Admin{% endblock %}
+{% block admin_main %}
+<div class="admin-top">
+  <div>
+    <h1>Data maintenance</h1>
+    <div class="meta">Destructive operations — use for demos or environment resets.</div>
+  </div>
+</div>
+<div class="admin-card">
+  <h2>Bulk delete</h2>
+  <form method="post" onsubmit="return confirm('This cannot be undone. Continue?');">
+    <input type="hidden" name="scope" value="predictions">
+    <p style="color:var(--adm-muted);font-size:0.9rem">Remove every prediction row and delete stored image files from disk.</p>
+    <button type="submit" class="btn-adm btn-adm-danger">Clear all predictions</button>
+  </form>
+  <hr style="border-color:var(--adm-border);margin:1.5rem 0">
+  <form method="post" onsubmit="return confirm('Delete all precaution rows?');">
+    <input type="hidden" name="scope" value="precautions">
+    <button type="submit" class="btn-adm btn-adm-danger">Clear precautions table</button>
+  </form>
+  <form method="post" style="margin-top:0.75rem" onsubmit="return confirm('Delete all medicine rows?');">
+    <input type="hidden" name="scope" value="medicines">
+    <button type="submit" class="btn-adm btn-adm-danger">Clear medicines table</button>
+  </form>
+</div>
+{% endblock %}

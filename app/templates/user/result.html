@@ -1,0 +1,95 @@
+{% extends "user/base_app.html" %}
+{% block title %}Case #{{ prediction.id }} · DermaSense{% endblock %}
+{% block breadcrumbs %}
+<nav class="bread">
+  <a href="{{ url_for('user.dashboard') }}">Dashboard</a>
+  <span class="sep">/</span>
+  <a href="{{ url_for('user.history') }}">My analyses</a>
+  <span class="sep">/</span>
+  <span>Case #{{ prediction.id }}</span>
+</nav>
+{% endblock %}
+{% block app_main %}
+<h1 class="page-title" style="margin-bottom:0.35rem">Analysis result</h1>
+<p class="page-sub">
+  Record <strong>#{{ prediction.id }}</strong> · Created {{ prediction.created_at.strftime('%Y-%m-%d %H:%M') }} UTC
+  {% if prediction.updated_at %}· Updated {{ prediction.updated_at.strftime('%Y-%m-%d %H:%M') }} UTC{% endif %}
+</p>
+
+<div class="card result-hero">
+  <div>
+    <img src="{{ url_for('uploaded_media', rel=prediction.image_path) }}" alt="Submitted image" style="border-radius:var(--radius);border:1px solid var(--border);width:100%">
+    {% if prediction.gradcam_path %}
+    <p style="margin:0.75rem 0 0;font-size:0.8rem;color:var(--muted)">Grad-CAM highlight</p>
+    <img src="{{ url_for('uploaded_media', rel=prediction.gradcam_path) }}" alt="Grad-CAM" style="border-radius:var(--radius);border:1px solid var(--border);width:100%;margin-top:0.35rem">
+    {% endif %}
+  </div>
+  <div>
+    {% if prediction.title %}
+    <p style="margin:0 0 0.35rem;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted)">Case title</p>
+    <h2 style="margin:0 0 1rem;font-size:1.25rem">{{ prediction.title }}</h2>
+    {% endif %}
+    <h2 style="margin:0 0 0.5rem;font-size:1.15rem">Predicted condition</h2>
+    <p style="font-size:1.2rem;font-weight:700;margin:0 0 0.5rem">{{ prediction.disease_name }}</p>
+    <p style="margin:0 0 1rem;color:var(--muted)">Model confidence: <strong>{{ '%.2f'|format(prediction.confidence * 100) }}%</strong></p>
+
+    {% if disease and (disease.penyebab or disease.pengobatan) %}
+    <div style="background:#f8fafc;border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:1rem">
+      <h3 style="font-size:1rem;margin:0 0 0.5rem">Informasi klinis (ID)</h3>
+      {% if disease.penyebab %}
+      <p style="margin:0 0 0.65rem;font-size:0.92rem"><strong>Penyebab:</strong> {{ disease.penyebab }}</p>
+      {% endif %}
+      {% if disease.pengobatan %}
+      <p style="margin:0;font-size:0.92rem"><strong>Pengobatan:</strong> {{ disease.pengobatan }}</p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <h3 style="font-size:1rem;margin:1.25rem 0 0.5rem">Precautions</h3>
+    {% if precautions %}
+    <ul style="margin:0;padding-left:1.2rem;color:var(--muted)">
+      {% for pr in precautions %}<li style="margin-bottom:0.35rem">{{ pr.content }}</li>{% endfor %}
+    </ul>
+    {% else %}
+    <p style="color:var(--muted)">No precaution text configured for this label.</p>
+    {% endif %}
+
+    <h3 style="font-size:1rem;margin:1.25rem 0 0.5rem">Medicine suggestions</h3>
+    {% if medicines %}
+    <ul style="margin:0;padding-left:1.2rem;color:var(--muted)">
+      {% for m in medicines %}
+      <li style="margin-bottom:0.35rem"><strong>{{ m.name }}</strong> — {{ m.details }}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p style="color:var(--muted)">No formulary hints stored for this label.</p>
+    {% endif %}
+
+    <div class="case-form">
+      <h3>Edit case details</h3>
+      <p style="font-size:0.88rem;color:var(--muted);margin:0 0 1rem">Update a friendly title and your private notes (e.g. symptoms, follow-up plan). This does not change the model output.</p>
+      <form method="post" action="{{ url_for('user.update_prediction', prediction_id=prediction.id) }}">
+        <div class="form-group">
+          <label for="title">Case title (optional)</label>
+          <input id="title" name="title" value="{{ prediction.title or '' }}" maxlength="200" placeholder="e.g. Left forearm — follow-up">
+        </div>
+        <div class="form-group">
+          <label for="user_notes">Your notes</label>
+          <textarea id="user_notes" name="user_notes" rows="5" maxlength="4000" placeholder="Private notes visible only to you on this account.">{{ prediction.user_notes or '' }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Save case details</button>
+      </form>
+    </div>
+
+    <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
+      <a class="btn btn-ghost" href="{{ url_for('user.history') }}">Back to registry</a>
+      <a class="btn btn-primary" href="{{ url_for('user.prediction_report', prediction_id=prediction.id) }}" target="_blank">Print / save report</a>
+      <a class="btn btn-ghost" href="{{ url_for('user.prediction_report', prediction_id=prediction.id, download=1) }}">Download HTML</a>
+      <form action="{{ url_for('user.delete_prediction', prediction_id=prediction.id) }}" method="post" style="display:inline;margin:0" onsubmit="return confirm('Delete this case and image permanently?');">
+        <input type="hidden" name="next" value="{{ url_for('user.history') }}">
+        <button type="submit" class="btn btn-danger btn-sm">Delete record</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

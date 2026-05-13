@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinical report #{{ prediction.id }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'DM Sans', system-ui, sans-serif; margin: 0; padding: 2rem; color: #1a2332; }
+    .hdr { border-bottom: 2px solid #0d9488; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    .hdr h1 { margin: 0; font-size: 1.5rem; }
+    .meta { color: #5c6b7f; font-size: 0.9rem; margin-top: 0.35rem; }
+    .grid { display: grid; grid-template-columns: 280px 1fr; gap: 1.5rem; align-items: start; }
+    img { max-width: 100%; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .box { background: #f8fafc; padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 1rem; }
+    .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; }
+    ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+    .no-print { margin-top: 1.5rem; }
+    @media print {
+      .no-print { display: none; }
+      body { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>DermaSense — dermatology support report</h1>
+    <div class="meta">Record ID <strong>#{{ prediction.id }}</strong></div>
+    <div class="meta">Subject: {{ user.full_name }} ({{ user.username }}){% if user.organization %} · {{ user.organization }}{% endif %}</div>
+    {% if user.phone or user.country %}<div class="meta">{% if user.phone %}Tel. {{ user.phone }}{% endif %}{% if user.phone and user.country %} · {% endif %}{% if user.country %}{{ user.country }}{% endif %}</div>{% endif %}
+    <div class="meta">Analysis time: {{ prediction.created_at.strftime('%Y-%m-%d %H:%M:%S') }} UTC{% if prediction.updated_at %} · Case details updated {{ prediction.updated_at.strftime('%Y-%m-%d %H:%M:%S') }} UTC{% endif %}</div>
+  </div>
+  <div class="grid">
+    <div>
+      <div class="label">Submitted image</div>
+      <img src="{{ url_for('uploaded_media', rel=prediction.image_path, _external=True) }}" alt="">
+      {% if prediction.gradcam_path %}
+      <div class="label" style="margin-top:1rem">Grad-CAM</div>
+      <img src="{{ url_for('uploaded_media', rel=prediction.gradcam_path, _external=True) }}" alt="">
+      {% endif %}
+    </div>
+    <div>
+      {% if prediction.title %}
+      <div class="box">
+        <div class="label">Case title</div>
+        <p style="font-size:1.05rem;font-weight:600;margin:0.35rem 0 0">{{ prediction.title }}</p>
+      </div>
+      {% endif %}
+      {% if prediction.user_notes %}
+      <div class="box">
+        <div class="label">Clinician / patient notes</div>
+        <p style="margin:0.35rem 0 0;white-space:pre-wrap">{{ prediction.user_notes }}</p>
+      </div>
+      {% endif %}
+      <div class="box">
+        <div class="label">Predicted condition</div>
+        <p style="font-size:1.25rem;font-weight:700;margin:0.35rem 0 0">{{ prediction.disease_name }}</p>
+      </div>
+      <div class="box">
+        <div class="label">Model confidence</div>
+        <p style="font-size:1.1rem;margin:0.35rem 0 0">{{ '%.2f'|format(prediction.confidence * 100) }}%</p>
+      </div>
+      {% if disease and (disease.penyebab or disease.pengobatan) %}
+      <div class="box">
+        <div class="label">Informasi (ID) — penyebab &amp; pengobatan</div>
+        {% if disease.penyebab %}<p style="margin:0.35rem 0 0"><strong>Penyebab:</strong> {{ disease.penyebab }}</p>{% endif %}
+        {% if disease.pengobatan %}<p style="margin:0.35rem 0 0"><strong>Pengobatan:</strong> {{ disease.pengobatan }}</p>{% endif %}
+      </div>
+      {% endif %}
+      <div class="box">
+        <div class="label">Precautions</div>
+        {% if precautions %}
+        <ul>{% for pr in precautions %}<li>{{ pr.content }}</li>{% endfor %}</ul>
+        {% else %}<p style="margin:0.35rem 0 0;color:#64748b">None on file.</p>{% endif %}
+      </div>
+      <div class="box">
+        <div class="label">Medicine suggestions (informational)</div>
+        {% if medicines %}
+        <ul>{% for m in medicines %}<li><strong>{{ m.name }}</strong> — {{ m.details }}</li>{% endfor %}</ul>
+        {% else %}<p style="margin:0.35rem 0 0;color:#64748b">None on file.</p>{% endif %}
+      </div>
+    </div>
+  </div>
+  <p style="font-size:0.85rem;color:#64748b;margin-top:2rem">Educational / decision-support output only — not a substitute for professional diagnosis.</p>
+  <div class="no-print">
+    <button type="button" onclick="window.print()" style="padding:0.5rem 1rem;font-weight:600;cursor:pointer;border-radius:8px;border:1px solid #cbd5e1;background:#fff">Print or save as PDF</button>
+  </div>
+</body>
+</html>

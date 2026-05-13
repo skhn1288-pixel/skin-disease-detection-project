@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block body %}
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="{{ url_for('main.index') }}"><span class="brand-mark">DS</span> DermaSense</a>
+  </div>
+</header>
+<div class="auth-layout">
+  <div class="card auth-card">
+    <h1>404 — Page not found</h1>
+    <p class="sub">The page you requested does not exist or was moved.</p>
+    <a class="btn btn-primary" href="{{ url_for('main.index') }}">Back to home</a>
+  </div>
+</div>
+{% endblock %}

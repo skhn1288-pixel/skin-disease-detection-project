@@ -1,0 +1,62 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Monitoring · Admin{% endblock %}
+{% block admin_main %}
+<div class="admin-top">
+  <div>
+    <h1>Prediction monitoring</h1>
+    <div class="meta">Class histogram, recent log, and per-user volume.</div>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="admin-card">
+    <h2>Predictions by disease</h2>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Disease</th><th>Count</th></tr></thead>
+        <tbody>
+          {% for name, cnt in by_disease %}
+          <tr><td>{{ name }}</td><td>{{ cnt }}</td></tr>
+          {% else %}
+          <tr><td colspan="2">No data.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="admin-card">
+    <h2>Top users by volume</h2>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>User</th><th>Predictions</th></tr></thead>
+        <tbody>
+          {% for row in user_rows %}
+          <tr>
+            <td>{{ row.user.username if row.user else '—' }}</td>
+            <td>{{ row.count }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="admin-card">
+  <h2>Recent log</h2>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead><tr><th>User</th><th>Disease</th><th>Conf.</th><th>When</th></tr></thead>
+      <tbody>
+        {% for p in recent %}
+        {% set u = users.get(p.user_id) %}
+        <tr>
+          <td>{{ u.username if u else p.user_id }}</td>
+          <td>{{ p.disease_name }}</td>
+          <td>{{ '%.1f'|format(p.confidence*100) }}%</td>
+          <td>{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

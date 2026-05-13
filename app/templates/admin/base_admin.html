@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin · DermaSense{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-body">
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="admin-brand"><span>DS</span> DermaSense Admin</div>
+    <nav class="admin-nav">
+      <a href="{{ url_for('admin.dashboard') }}" class="{{ 'active' if request.endpoint == 'admin.dashboard' else '' }}"><span class="icon">01</span> Overview</a>
+      <a href="{{ url_for('admin.users') }}" class="{{ 'active' if request.endpoint in ['admin.users', 'admin.user_detail'] else '' }}"><span class="icon">02</span> Users</a>
+      <a href="{{ url_for('admin.predictions') }}" class="{{ 'active' if request.endpoint == 'admin.predictions' else '' }}"><span class="icon">03</span> Predictions</a>
+      <a href="{{ url_for('admin.images') }}" class="{{ 'active' if request.endpoint == 'admin.images' else '' }}"><span class="icon">04</span> Images</a>
+      <a href="{{ url_for('admin.diseases') }}" class="{{ 'active' if request.endpoint in ['admin.diseases', 'admin.disease_edit', 'admin.disease_delete'] else '' }}"><span class="icon">05</span> Diseases</a>
+      <a href="{{ url_for('admin.precautions') }}" class="{{ 'active' if request.endpoint in ['admin.precautions', 'admin.precaution_edit'] else '' }}"><span class="icon">06</span> Precautions</a>
+      <a href="{{ url_for('admin.medicines') }}" class="{{ 'active' if request.endpoint in ['admin.medicines', 'admin.medicine_edit'] else '' }}"><span class="icon">07</span> Medicines</a>
+      <a href="{{ url_for('admin.dataset') }}" class="{{ 'active' if request.endpoint == 'admin.dataset' else '' }}"><span class="icon">08</span> Class order</a>
+      <a href="{{ url_for('admin.model_manage') }}" class="{{ 'active' if request.endpoint == 'admin.model_manage' else '' }}"><span class="icon">09</span> Model</a>
+      <a href="{{ url_for('admin.monitoring') }}" class="{{ 'active' if request.endpoint == 'admin.monitoring' else '' }}"><span class="icon">10</span> Monitoring</a>
+      <a href="{{ url_for('admin.maintenance') }}" class="{{ 'active' if request.endpoint == 'admin.maintenance' else '' }}"><span class="icon">11</span> Maintenance</a>
+      <a href="{{ url_for('admin.profile') }}" class="{{ 'active' if request.endpoint == 'admin.profile' else '' }}"><span class="icon">12</span> Admin profile</a>
+    </nav>
+    <div class="admin-sidebar-foot">
+      Signed in as <strong>{{ session.get('admin_username') }}</strong><br>
+      <a href="{{ url_for('auth.admin_logout') }}" style="color:var(--adm-accent)">Sign out</a>
+    </div>
+  </aside>
+  <div class="admin-main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="admin-flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block admin_main %}{% endblock %}
+  </div>
+</div>
+</body>
+</html>

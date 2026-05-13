@@ -1,0 +1,82 @@
+{% extends "user/base_app.html" %}
+{% block title %}My analyses · DermaSense{% endblock %}
+{% block breadcrumbs %}
+<nav class="bread">
+  <a href="{{ url_for('user.dashboard') }}">Dashboard</a>
+  <span class="sep">/</span>
+  <span>My analyses</span>
+</nav>
+{% endblock %}
+{% block app_main %}
+<h1 class="page-title" style="margin-bottom:0.35rem">Analysis registry</h1>
+<p class="page-sub">Full <strong>CRUD</strong> for your records: view and edit case titles &amp; notes, export reports, or delete entries. Showing <strong>{{ total_count }}</strong> row(s) for the current filters.</p>
+
+<div class="card">
+  <h2 style="margin:0 0 1rem;font-size:1rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em">Filter &amp; search</h2>
+  <form class="filters" method="get" action="{{ url_for('user.history') }}">
+    <div class="form-group">
+      <label for="q">Search</label>
+      <input id="q" name="q" value="{{ filters.get('q', '') }}" placeholder="Title, notes, or disease…">
+    </div>
+    <div class="form-group">
+      <label for="disease">Disease contains</label>
+      <input id="disease" name="disease" value="{{ filters.get('disease', '') }}" placeholder="e.g. Eczema">
+    </div>
+    <div class="form-group">
+      <label for="date">Date</label>
+      <input id="date" type="date" name="date" value="{{ filters.get('date', '') }}">
+    </div>
+    <div class="form-group">
+      <label for="recent">Recency</label>
+      <select id="recent" name="recent">
+        <option value="all" {{ 'selected' if filters.get('recent','all')=='all' else '' }}>All time</option>
+        <option value="7" {{ 'selected' if filters.get('recent')=='7' else '' }}>Last 7 days</option>
+        <option value="30" {{ 'selected' if filters.get('recent')=='30' else '' }}>Last 30 days</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+    <a href="{{ url_for('user.history') }}" class="btn btn-ghost btn-sm">Reset</a>
+  </form>
+
+  {% if predictions %}
+  <div class="table-wrap" style="margin-top:1.25rem">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th></th>
+          <th>Case title</th>
+          <th>Condition</th>
+          <th>Confidence</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in predictions %}
+        <tr>
+          <td style="font-size:0.85rem;color:var(--muted)">#{{ p.id }}</td>
+          <td><img class="thumb" src="{{ url_for('uploaded_media', rel=p.image_path) }}" alt=""></td>
+          <td>{{ p.title or '—' }}</td>
+          <td><span class="badge">{{ p.disease_name }}</span></td>
+          <td>{{ '%.2f'|format(p.confidence * 100) }}%</td>
+          <td>{{ p.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td>
+            <div class="table-actions">
+              <a href="{{ url_for('user.prediction_detail', prediction_id=p.id) }}">View / edit</a>
+              <form action="{{ url_for('user.delete_prediction', prediction_id=p.id) }}" method="post" style="display:inline;margin:0" onsubmit="return confirm('Delete this analysis and its image file permanently?');">
+                <input type="hidden" name="next" value="{{ request.full_path }}">
+                <button type="submit" class="btn-link danger">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p style="color:var(--muted);margin:1.25rem 0 0">No records match your filters. <a href="{{ url_for('user.upload') }}">Create a new analysis</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

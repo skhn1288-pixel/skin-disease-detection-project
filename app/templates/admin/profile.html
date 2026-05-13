@@ -1,0 +1,33 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Admin profile{% endblock %}
+{% block admin_main %}
+<div class="admin-top"><div><h1>Administrator profile</h1><div class="meta">Update identity or rotate credentials.</div></div></div>
+<div class="grid-2">
+  <div class="admin-card">
+    <h2>Identity</h2>
+    <form method="post">
+      <input type="hidden" name="action" value="profile">
+      <label class="lbl">Full name</label>
+      <input class="inp" name="full_name" value="{{ user.full_name }}" required>
+      <label class="lbl" style="margin-top:0.75rem">Email</label>
+      <input class="inp" type="email" name="email" value="{{ user.email }}" required>
+      <label class="lbl" style="margin-top:0.75rem">Username</label>
+      <input class="inp" name="username" value="{{ user.username }}" required>
+      <button type="submit" class="btn-adm btn-adm-primary" style="margin-top:0.75rem">Save</button>
+    </form>
+  </div>
+  <div class="admin-card">
+    <h2>Password</h2>
+    <form method="post">
+      <input type="hidden" name="action" value="password">
+      <label class="lbl">Current password</label>
+      <input class="inp" type="password" name="old_password" required>
+      <label class="lbl" style="margin-top:0.75rem">New password</label>
+      <input class="inp" type="password" name="new_password" required minlength="8">
+      <label class="lbl" style="margin-top:0.75rem">Confirm</label>
+      <input class="inp" type="password" name="confirm_password" required>
+      <button type="submit" class="btn-adm btn-adm-primary" style="margin-top:0.75rem">Update password</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

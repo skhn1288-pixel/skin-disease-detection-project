@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Access denied{% endblock %}
+{% block body %}
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="{{ url_for('main.index') }}"><span class="brand-mark">DS</span> DermaSense</a>
+  </div>
+</header>
+<div class="auth-layout">
+  <div class="card auth-card">
+    <h1>403 — Access denied</h1>
+    <p class="sub">You do not have permission to view this resource, or your session is not valid for this area.</p>
+    <a class="btn btn-primary" href="{{ url_for('main.index') }}">Home</a>
+    <a class="btn btn-ghost" href="{{ url_for('auth.login') }}" style="margin-left:0.5rem">User sign in</a>
+  </div>
+</div>
+{% endblock %}

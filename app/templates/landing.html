@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}DermaSense — Clinical Skin Analysis{% endblock %}
+{% block body %}
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="{{ url_for('main.index') }}">
+      <span class="brand-mark">DS</span>
+      DermaSense
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#features">Platform</a></li>
+        <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="{{ url_for('auth.login') }}" class="btn btn-ghost btn-sm">Sign in</a></li>
+        <li><a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm">Create account</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="landing-hero">
+  <div class="container">
+    <h1>Enterprise-grade skin lesion screening powered by deep learning</h1>
+    <p class="lead">
+      DermaSense helps clinicians and research teams standardize image intake, run consistent CNN inference,
+      and document precautions and care guidance — with full audit trails per user account.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Start free evaluation</a>
+      <a class="btn btn-ghost" href="{{ url_for('auth.login') }}">Member sign in</a>
+    </div>
+  </div>
+</section>
+
+<section class="container feature-grid" id="features">
+  <div class="card feature-card">
+    <div class="feature-icon">◆</div>
+    <h3>TensorFlow inference pipeline</h3>
+    <p>Images are resized, normalized, and scored through your deployed Keras model with calibrated confidence metrics.</p>
+  </div>
+  <div class="card feature-card">
+    <div class="feature-icon">◇</div>
+    <h3>Clinical knowledge layer</h3>
+    <p>Precautions and formulary hints are mapped per disease class and maintained centrally by your administrators.</p>
+  </div>
+  <div class="card feature-card">
+    <div class="feature-icon">◎</div>
+    <h3>Per-tenant isolation</h3>
+    <p>Session-based access control ensures each user only sees their own uploads, history, and downloadable reports.</p>
+  </div>
+</section>
+
+<section class="section-muted" id="workflow">
+  <div class="container">
+    <h2>Operational workflow</h2>
+    <p class="lead">From capture to archived PDF-ready report in four controlled steps — ideal for capstone demonstrations and pilot clinics.</p>
+    <div class="feature-grid" style="padding:0">
+      <div class="card feature-card">
+        <div class="feature-icon">1</div>
+        <h3>Secure intake</h3>
+        <p>JPEG/PNG uploads with size and integrity checks; preview before submission reduces bad captures.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon">2</div>
+        <h3>Automated preprocessing</h3>
+        <p>Images are standardized to model input tensors with consistent scaling for reproducible scores.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon">3</div>
+        <h3>Evidence bundle</h3>
+        <p>Each prediction stores disease label, softmax confidence, timestamp, and links to education content.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon">4</div>
+        <h3>Reporting</h3>
+        <p>Print-optimized HTML reports support browser PDF export for charts and EMR attachment workflows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="security" style="padding:3rem 0 2rem">
+  <div class="card" style="padding:2rem">
+    <h2 style="margin-top:0">Designed for responsible deployment</h2>
+    <p style="color:var(--muted);margin-bottom:0;max-width:720px">
+      This platform is intended for educational and decision-support contexts. Always validate model performance on your
+      target population and follow local regulatory requirements for medical devices. Administrators can rotate model
+      weights, remap class order, and purge obsolete records without touching unrelated tenants.
+    </p>
+  </div>
+  <div class="cta-band">
+    <h2>Dataset alignment</h2>
+    <p>Train with curated public corpora such as the Skin Diseases image dataset on Kaggle, then upload your .keras/.h5 artifact and label map.</p>
+    <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Provision a workspace</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <p style="margin:0">© 2026 DermaSense Demo · Flask · TensorFlow · SQLite</p>
+    <p style="margin:0.5rem 0 0;font-size:0.85rem">Administrator access: <a href="{{ url_for('auth.admin_login') }}">Admin console</a></p>
+  </div>
+</footer>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Class order · Admin{% endblock %}
+{% block admin_main %}
+<div class="admin-top">
+  <div>
+    <h1>Dataset class order</h1>
+    <div class="meta">Index 0 must match your model’s first softmax output, then 1, 2, …</div>
+  </div>
+</div>
+<div class="admin-card">
+  <form method="post">
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Disease</th><th>Sort order (class index)</th></tr></thead>
+        <tbody>
+          {% for d in diseases %}
+          <tr>
+            <td>{{ d.name }}</td>
+            <td><input class="inp" type="number" name="order_{{ d.id }}" value="{{ d.sort_order }}" style="max-width:100px"></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <button type="submit" class="btn-adm btn-adm-primary" style="margin-top:1rem">Save order & sync active labels</button>
+  </form>
+</div>
+{% endblock %}

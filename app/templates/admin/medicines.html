@@ -1,0 +1,49 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Medicines · Admin{% endblock %}
+{% block admin_main %}
+<div class="admin-top"><div><h1>Medicine suggestions</h1><div class="meta">Informational only — manually curated.</div></div></div>
+<div class="grid-2">
+  <div class="admin-card">
+    <h2>Add suggestion</h2>
+    <form method="post">
+      <label class="lbl">Disease</label>
+      <select class="inp" name="disease_id" required>
+        {% for d in diseases %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}
+      </select>
+      <label class="lbl" style="margin-top:0.75rem">Name</label>
+      <input class="inp" name="name" required>
+      <label class="lbl" style="margin-top:0.75rem">Details</label>
+      <textarea class="inp" name="details" style="max-width:100%"></textarea>
+      <button type="submit" class="btn-adm btn-adm-primary" style="margin-top:0.75rem">Add</button>
+    </form>
+  </div>
+  <div class="admin-card">
+    <h2>All entries</h2>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Disease</th><th>Item</th><th></th></tr></thead>
+        <tbody>
+          {% for m in medicines %}
+          {% set d = m.disease %}
+          <tr>
+            <td>{{ d.name if d else m.disease_id }}</td>
+            <td>
+              <form method="post" action="{{ url_for('admin.medicine_edit', medicine_id=m.id) }}">
+                <input class="inp" name="name" value="{{ m.name }}" style="max-width:100%">
+                <textarea class="inp" name="details" style="margin-top:0.35rem">{{ m.details }}</textarea>
+                <button type="submit" class="btn-adm btn-adm-primary" style="margin-top:0.35rem">Update</button>
+              </form>
+            </td>
+            <td>
+              <form method="post" action="{{ url_for('admin.medicine_delete', medicine_id=m.id) }}" onsubmit="return confirm('Delete?');">
+                <button type="submit" class="btn-adm btn-adm-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

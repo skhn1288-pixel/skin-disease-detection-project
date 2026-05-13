@@ -1,0 +1,53 @@
+{% extends "user/base_app.html" %}
+{% block title %}New analysis · DermaSense{% endblock %}
+{% block breadcrumbs %}
+<nav class="bread">
+  <a href="{{ url_for('user.dashboard') }}">Dashboard</a>
+  <span class="sep">/</span>
+  <span>New analysis</span>
+</nav>
+{% endblock %}
+{% block app_main %}
+<h1 class="page-title" style="margin-bottom:0.35rem">Submit skin image</h1>
+<p class="page-sub">Creates a new <strong>prediction record</strong> (model inference). You can add a case title now or edit it later on the result page.</p>
+
+<div class="upload-grid">
+  <div class="card">
+    <h2 style="margin-top:0;font-size:1.05rem">Upload &amp; run model</h2>
+    <form method="post" enctype="multipart/form-data" id="uploadForm">
+      <div class="form-group">
+        <label for="case_title">Case title <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+        <input id="case_title" name="case_title" maxlength="200" placeholder="Helps you find this later in My analyses">
+      </div>
+      <div class="form-group">
+        <label for="image">Image file <span style="color:var(--danger)">*</span></label>
+        <input id="image" type="file" name="image" accept=".jpg,.jpeg,.png" required>
+      </div>
+      <img id="preview" class="upload-preview" alt="Preview">
+      <button type="submit" class="btn btn-primary" style="margin-top:1rem">Run analysis</button>
+    </form>
+  </div>
+  <div class="card guidelines">
+    <h3>Capture guidelines</h3>
+    <ul>
+      <li>Use <strong>even lighting</strong>; avoid harsh flash if possible.</li>
+      <li>Fill the frame with the lesion or affected area.</li>
+      <li>Only <strong>JPG, JPEG, PNG</strong> — max <strong>8 MB</strong> per file.</li>
+      <li>After upload, the image is resized and normalized for the CNN automatically.</li>
+    </ul>
+    <p style="margin:1rem 0 0;font-size:0.82rem">This tool supports decision workflows; it does not replace in-person dermatology.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var inp = document.getElementById('image');
+  var prev = document.getElementById('preview');
+  inp.addEventListener('change', function(){
+    if (!inp.files || !inp.files[0]) { prev.classList.remove('visible'); return; }
+    var u = URL.createObjectURL(inp.files[0]);
+    prev.src = u;
+    prev.classList.add('visible');
+  });
+})();
+</script>
+{% endblock %}

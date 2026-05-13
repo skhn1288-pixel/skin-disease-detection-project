@@ -1,0 +1,56 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Overview · Admin{% endblock %}
+{% block admin_main %}
+<div class="admin-top">
+  <div>
+    <h1>Operations overview</h1>
+    <div class="meta">Real-time counts across tenants, catalog depth, and ingestion.</div>
+  </div>
+</div>
+
+<div class="admin-stats">
+  <div class="admin-stat"><div class="k">Registered users</div><div class="v">{{ total_users }}</div></div>
+  <div class="admin-stat"><div class="k">Predictions</div><div class="v">{{ total_predictions }}</div></div>
+  <div class="admin-stat"><div class="k">Disease classes</div><div class="v">{{ total_diseases }}</div></div>
+  <div class="admin-stat"><div class="k">Precaution rows</div><div class="v">{{ total_precautions }}</div></div>
+  <div class="admin-stat"><div class="k">Medicine rows</div><div class="v">{{ total_medicines }}</div></div>
+</div>
+
+<div class="grid-2">
+  <div class="admin-card">
+    <h2>Recent predictions</h2>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>User</th><th>Disease</th><th>Confidence</th><th>When</th></tr></thead>
+        <tbody>
+          {% for p in recent_predictions %}
+          {% set u = users.get(p.user_id) %}
+          <tr>
+            <td>{{ u.username if u else p.user_id }}</td>
+            <td>{{ p.disease_name }}</td>
+            <td>{{ '%.1f'|format(p.confidence * 100) }}%</td>
+            <td>{{ p.created_at.strftime('%m-%d %H:%M') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="admin-card">
+    <h2>Activity stream</h2>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Event</th><th>When</th></tr></thead>
+        <tbody>
+          {% for a in activity %}
+          <tr>
+            <td>{{ a.label }}</td>
+            <td>{{ a.when.strftime('%Y-%m-%d %H:%M') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

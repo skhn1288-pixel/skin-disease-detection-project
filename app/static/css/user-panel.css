@@ -1,0 +1,319 @@
+/* User workspace — clinical console */
+.user-topbar {
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+}
+.user-topbar .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.user-topbar .env-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.bread {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.bread a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.bread a:hover {
+  color: var(--primary-dark);
+}
+.bread span.sep {
+  color: var(--border);
+  user-select: none;
+}
+
+.user-shell {
+  display: grid;
+  grid-template-columns: 252px 1fr;
+  min-height: calc(100vh - 52px);
+  align-items: stretch;
+}
+
+.user-sidebar {
+  background: linear-gradient(180deg, #0f172a 0%, #111827 100%);
+  color: #e2e8f0;
+  padding: 0;
+  border-right: 1px solid rgba(148, 163, 184, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.user-sidebar .sb-head {
+  padding: 1.25rem 1.15rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.user-sidebar .sb-head .sb-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #64748b;
+  margin-bottom: 0.25rem;
+}
+.user-sidebar .sb-head .sb-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: #f8fafc;
+}
+
+.user-sidebar nav {
+  padding: 0.85rem 0;
+  flex: 1;
+}
+.user-sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1.15rem;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background 0.12s, color 0.12s;
+}
+.user-sidebar nav a .ni {
+  width: 1.35rem;
+  text-align: center;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+.user-sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #f1f5f9;
+  text-decoration: none;
+}
+.user-sidebar nav a.active {
+  background: rgba(13, 148, 136, 0.15);
+  color: #5eead4;
+  border-left-color: #2dd4bf;
+}
+
+.user-sidebar .sb-foot {
+  padding: 1rem 1.15rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.78rem;
+  color: #64748b;
+  line-height: 1.45;
+}
+.user-sidebar .sb-foot strong {
+  color: #cbd5e1;
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.2rem;
+}
+
+.user-main {
+  padding: 1.5rem 1.75rem 3rem;
+  background: var(--bg);
+  min-width: 0;
+}
+
+.panel-hero {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #0ea5e9 100%);
+  color: #ecfeff;
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 12px 40px rgba(13, 148, 136, 0.25);
+}
+.panel-hero h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+.panel-hero p {
+  margin: 0;
+  opacity: 0.92;
+  font-size: 0.95rem;
+  max-width: 52ch;
+}
+
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.metric-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  box-shadow: var(--shadow);
+}
+.metric-tile .mk {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.metric-tile .mv {
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+  color: var(--text);
+}
+.metric-tile .mh {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+}
+
+.split-panels {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .split-panels {
+    grid-template-columns: 1fr;
+  }
+  .user-shell {
+    grid-template-columns: 1fr;
+  }
+  .user-sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .user-sidebar .sb-head {
+    flex: 1;
+    min-width: 140px;
+    border-bottom: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .user-sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    padding: 0.5rem;
+    gap: 0.25rem;
+  }
+  .user-sidebar nav a {
+    border-left: none;
+    border-radius: 8px;
+    padding: 0.5rem 0.85rem;
+  }
+  .user-sidebar .sb-foot {
+    width: 100%;
+  }
+}
+
+.side-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+  box-shadow: var(--shadow);
+  font-size: 0.88rem;
+}
+.side-card h3 {
+  margin: 0 0 0.65rem;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.side-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+.side-card ul li {
+  margin-bottom: 0.35rem;
+}
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+.table-actions .btn-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--primary-dark);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.table-actions .btn-link.danger {
+  color: var(--danger);
+}
+
+.case-form {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.case-form h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.account-summary {
+  background: linear-gradient(180deg, #f8fafc, #fff);
+}
+
+.upload-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .upload-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.guidelines {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.guidelines h3 {
+  margin: 0 0 0.65rem;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+.guidelines ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}

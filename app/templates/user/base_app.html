@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/user-panel.css') }}">
+{% endblock %}
+{% block body %}
+<header class="site-header user-topbar">
+  <div class="container inner">
+    <a class="brand" href="{{ url_for('user.dashboard') }}"><span class="brand-mark">DS</span> DermaSense</a>
+    <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap">
+      <span class="env-badge">Encrypted session</span>
+      <span class="pill" style="font-size:0.85rem">{{ session.get('username') }}</span>
+      <a href="{{ url_for('auth.logout') }}" class="btn btn-ghost btn-sm">Sign out</a>
+    </div>
+  </div>
+</header>
+{% include "partials/flash.html" %}
+<div class="user-shell">
+  <aside class="user-sidebar">
+    <div class="sb-head">
+      <div class="sb-label">Workspace</div>
+      <div class="sb-title">Patient console</div>
+    </div>
+    <nav>
+      <a href="{{ url_for('user.dashboard') }}" class="{{ 'active' if request.endpoint == 'user.dashboard' else '' }}"><span class="ni">◉</span> Dashboard</a>
+      <a href="{{ url_for('user.upload') }}" class="{{ 'active' if request.endpoint == 'user.upload' else '' }}"><span class="ni">＋</span> New analysis</a>
+      <a href="{{ url_for('user.history') }}" class="{{ 'active' if request.endpoint == 'user.history' else '' }}"><span class="ni">≡</span> My analyses</a>
+      <a href="{{ url_for('user.profile') }}" class="{{ 'active' if request.endpoint == 'user.profile' else '' }}"><span class="ni">◎</span> Profile &amp; security</a>
+    </nav>
+    <div class="sb-foot">
+      <strong>{{ user_for_sidebar.full_name if user_for_sidebar else session.get('username') }}</strong>
+      {% if user_for_sidebar %}
+      Member since {{ user_for_sidebar.created_at.strftime('%b %Y') }}<br>
+      User ID #{{ user_for_sidebar.id }}
+      {% endif %}
+      <div style="margin-top:0.65rem">
+        <a href="{{ url_for('main.index') }}" style="color:#5eead4">← Public site</a>
+      </div>
+    </div>
+  </aside>
+  <main class="user-main">
+    {% block breadcrumbs %}{% endblock %}
+    {% block app_main %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

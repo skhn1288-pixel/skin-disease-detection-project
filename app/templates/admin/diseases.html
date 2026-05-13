@@ -1,0 +1,46 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Diseases · Admin{% endblock %}
+{% block admin_main %}
+<div class="admin-top">
+  <div>
+    <h1>Disease categories</h1>
+    <div class="meta">Names must stay aligned with model class indices via Class order.</div>
+  </div>
+</div>
+<div class="grid-2">
+  <div class="admin-card">
+    <h2>Add category</h2>
+    <form method="post">
+      <label class="lbl">Name</label>
+      <input class="inp" name="name" required placeholder="Unique disease label">
+      <button type="submit" class="btn-adm btn-adm-primary" style="margin-top:0.75rem">Add</button>
+    </form>
+  </div>
+  <div class="admin-card">
+    <h2>Existing</h2>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr><th>Order</th><th>Name</th><th></th></tr></thead>
+        <tbody>
+          {% for d in diseases %}
+          <tr>
+            <td>{{ d.sort_order }}</td>
+            <td>
+              <form method="post" action="{{ url_for('admin.disease_edit', disease_id=d.id) }}" style="display:flex;gap:0.5rem;align-items:center">
+                <input class="inp" name="name" value="{{ d.name }}" style="max-width:220px">
+                <button type="submit" class="btn-adm btn-adm-primary">Save</button>
+              </form>
+            </td>
+            <td>
+              <form method="post" action="{{ url_for('admin.disease_delete', disease_id=d.id) }}" onsubmit="return confirm('Delete this category and linked precautions/medicines?');">
+                <button type="submit" class="btn-adm btn-adm-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

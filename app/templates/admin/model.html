@@ -1,0 +1,70 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Model · Admin{% endblock %}
+{% block admin_main %}
+<div class="admin-top">
+  <div>
+    <h1>Model artifacts</h1>
+    <div class="meta">
+      Upload a pretrained <strong>.keras</strong> or <strong>.h5</strong> (e.g. <code>model.h5</code>).
+      The app <strong>detects output size</strong> automatically. If it does not match the number of rows in
+      <strong>Diseases</strong>, it uses placeholder names <code>Class 0</code> … <code>Class N</code> so upload still works.
+      For real disease names, optionally attach or paste <strong>class_labels.json</strong> (JSON array, same order as the model).
+    </div>
+  </div>
+</div>
+<div class="admin-card">
+  <h2>Upload & activate</h2>
+  <form method="post" enctype="multipart/form-data">
+    <label class="lbl">Model file (.keras or .h5)</label>
+    <input class="inp" type="file" name="model" accept=".keras,.h5" required style="padding:0.5rem">
+    <label class="lbl" style="margin-top:1rem">Input preprocessing</label>
+    <p style="font-size:0.82rem;color:var(--adm-muted);margin:0 0 0.5rem">
+      <strong>0–255 (default):</strong> for models that include a Rescaling layer (e.g. bundled <code>skin_model.keras</code>).<br>
+      <strong>Divide by 255:</strong> for many pretrained <code>.h5</code> files (e.g. DermNet) trained with <code>img/255.0</code>.
+    </p>
+    <label style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;cursor:pointer">
+      <input type="radio" name="input_scale" value="pixel255" checked> Pixel values 0–255 (float)
+    </label>
+    <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer">
+      <input type="radio" name="input_scale" value="unit"> Scale to 0–1 (divide by 255)
+    </label>
+
+    <label class="lbl" style="margin-top:1rem">Class labels (optional — for real names)</label>
+    <p style="font-size:0.82rem;color:var(--adm-muted);margin:0 0 0.5rem">
+      Skip this to accept a 24-class <code>.h5</code> while the DB still has 8 diseases — placeholders will be used.
+      To show correct names, paste a JSON array with exactly as many strings as model outputs (training order).
+    </p>
+    <input class="inp" type="file" name="labels_file" accept=".json,application/json" style="padding:0.5rem">
+    <label class="lbl" style="margin-top:0.75rem">Or paste JSON array</label>
+    <textarea class="inp" name="labels_json" rows="4" style="max-width:100%;font-family:monospace;font-size:0.8rem" placeholder='["Class A", "Class B", ...]'></textarea>
+    <button type="submit" class="btn-adm btn-adm-primary" style="margin-top:0.75rem">Validate & activate</button>
+  </form>
+</div>
+<div class="admin-card">
+  <h2>Active mapping</h2>
+  {% if active %}
+  <p>File: <code style="color:var(--adm-accent)">{{ active.filename }}</code> · uploaded {{ active.created_at.strftime('%Y-%m-%d %H:%M') }} · input: <code>{{ active.input_scale or 'pixel255' }}</code></p>
+  <pre style="background:rgba(0,0,0,.25);padding:1rem;border-radius:8px;overflow:auto;font-size:0.8rem;color:var(--adm-muted)">{{ active.class_labels_json }}</pre>
+  {% else %}
+  <p style="color:var(--adm-muted)">No activated artifact — inference uses <code>instance/models/skin_model.keras</code> if present, with labels from disease sort order.</p>
+  {% endif %}
+</div>
+<div class="admin-card">
+  <h2>History</h2>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead><tr><th>ID</th><th>File</th><th>Active</th><th>When</th></tr></thead>
+      <tbody>
+        {% for a in artifacts %}
+        <tr>
+          <td>{{ a.id }}</td>
+          <td>{{ a.filename }}</td>
+          <td>{{ 'Yes' if a.is_active else '—' }}</td>
+          <td>{{ a.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
